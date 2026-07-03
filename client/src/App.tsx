@@ -1,6 +1,14 @@
+import Navbar from "./components/Navbar/Navbar";
+import Hero from "./components/Hero/Hero";
+import Counter from "./components/Counter/Counter";
+
 function App() {
   return (
-    <h1>Welcome to ShowHub</h1>
+    <>
+      <Navbar />
+      <Hero />
+      <Counter />
+    </>
   );
 }
 
