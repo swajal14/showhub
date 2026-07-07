@@ -1,0 +1,15 @@
+.movie-list {
+  padding: 40px;
+}
+
+.movie-list h2 {
+  margin-bottom: 20px;
+}
+
+.movie-card {
+  background: white;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}

@@ -1,13 +1,13 @@
 import Navbar from "./components/Navbar/Navbar";
 import Hero from "./components/Hero/Hero";
-import Counter from "./components/Counter/Counter";
+import MovieList from "./components/MovieList/MovieList";
 
 function App() {
   return (
     <>
       <Navbar />
       <Hero />
-      <Counter />
+      <MovieList />
     </>
   );
 }
