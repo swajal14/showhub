@@ -1,25 +1,20 @@
 import "./Hero.css";
-import Button from "../Button/Button";
+import SearchBar from "../SearchBar/SearchBar";
 
-function Hero() {
-  function handleSearch() {
-    alert("Search feature coming soon! 🚀");
-  }
+interface HeroProps {
+  onSearch: (movie: string) => void;
+}
 
+function Hero({ onSearch }: HeroProps) {
   return (
     <section className="hero">
       <h1>Compare. Save. Watch.</h1>
 
       <p>
-        Find and compare movie ticket prices
-        across multiple booking platforms.
+        Find and compare movie ticket prices across multiple booking platforms.
       </p>
 
-      <Button
-        text="Search Movies"
-        variant="primary"
-        onClick={handleSearch}
-      />
+      <SearchBar onSearch={onSearch} />
     </section>
   );
 }
