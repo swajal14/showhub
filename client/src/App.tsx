@@ -1,18 +1,25 @@
-import { useState } from "react";
+import { useEffect } from "react";
+import { getPopularMovies } from "./services/tmdb";
+
 import Navbar from "./components/Navbar/Navbar";
 import Hero from "./components/Hero/Hero";
-import MovieList from "./components/MovieList/MovieList";
+import SearchBar from "./components/SearchBar/SearchBar";
 
 function App() {
-  const [searchTerm, setSearchTerm] = useState("");
+  useEffect(() => {
+    async function fetchMovies() {
+      const movies = await getPopularMovies();
+      console.log(movies);
+    }
+
+    fetchMovies();
+  }, []);
 
   return (
     <>
       <Navbar />
-
-      <Hero onSearch={setSearchTerm} />
-
-      <MovieList searchTerm={searchTerm} />
+      <Hero onSearch={() => {}} />
+      <SearchBar onSearch={() => {}} />
     </>
   );
 }
