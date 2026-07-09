@@ -1,15 +1,30 @@
 import "./MovieCard.css";
 
-interface MovieCardProps {
+interface Movie {
+  id: number;
   title: string;
+  poster_path: string;
+  vote_average: number;
+  release_date: string;
 }
 
-function MovieCard({ title }: MovieCardProps) {
+interface MovieCardProps {
+  movie: Movie;
+}
+
+function MovieCard({ movie }: MovieCardProps) {
   return (
     <div className="movie-card">
-      <h3>{title}</h3>
-      <p>⭐ Rating: Coming Soon</p>
-      <p>📅 Release: Coming Soon</p>
+      <img
+        src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+        alt={movie.title}
+      />
+
+      <h3>{movie.title}</h3>
+
+      <p>⭐ Rating: {movie.vote_average}</p>
+
+      <p>📅 Release: {movie.release_date}</p>
 
       <button>View Details</button>
     </div>

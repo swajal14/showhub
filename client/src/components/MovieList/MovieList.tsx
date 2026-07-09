@@ -1,32 +1,32 @@
 import "./MovieList.css";
 import MovieCard from "../MovieCard/MovieCard";
 
-interface MovieListProps {
-  searchTerm: string;
+interface Movie {
+  id: number;
+  title: string;
+  poster_path: string;
+  vote_average: number;
+  release_date: string;
 }
 
-function MovieList({ searchTerm }: MovieListProps) {
-  const movies = [
-    "Interstellar",
-    "Inception",
-    "Avengers",
-    "Batman",
-  ];
+interface MovieListProps {
+  movies: Movie[];
+}
 
-  const filteredMovies = movies.filter((movie) =>
-    movie.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
+function MovieList({ movies }: MovieListProps) {
   return (
     <section className="movie-list">
       <h2>Popular Movies</h2>
 
-      {filteredMovies.length > 0 ? (
-        filteredMovies.map((movie) => (
-          <MovieCard key={movie} title={movie} />
+      {movies.length > 0 ? (
+        movies.map((movie) => (
+          <MovieCard
+            key={movie.id}
+            movie={movie}
+          />
         ))
       ) : (
-        <p>🎬 No movies found.</p>
+        <p>Loading movies...</p>
       )}
     </section>
   );
