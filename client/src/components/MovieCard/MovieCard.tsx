@@ -1,32 +1,45 @@
 import "./MovieCard.css";
 
-interface Movie {
-  id: number;
-  title: string;
-  poster_path: string;
-  vote_average: number;
-  release_date: string;
-}
-
 interface MovieCardProps {
-  movie: Movie;
+  title: string;
+  poster: string;
+  rating: number;
+  releaseDate: string;
 }
 
-function MovieCard({ movie }: MovieCardProps) {
+function MovieCard({
+  title,
+  poster,
+  rating,
+  releaseDate,
+}: MovieCardProps) {
+  // Dummy prices (we'll replace these with real data later)
+  const cheapestPrice = 220;
+  const originalPrice = 300;
+  const savings = originalPrice - cheapestPrice;
+
   return (
     <div className="movie-card">
-      <img
-        src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
-        alt={movie.title}
-      />
+      <img src={poster} alt={title} />
 
-      <h3>{movie.title}</h3>
+      <div className="movie-info">
+        <h3>{title}</h3>
 
-      <p>⭐ Rating: {movie.vote_average}</p>
+        <p>⭐ Rating: {rating.toFixed(1)}</p>
 
-      <p>📅 Release: {movie.release_date}</p>
+        <p>📅 Release: {releaseDate}</p>
 
-      <button>View Details</button>
+        <div className="price-box">
+          <h4>🔥 Cheapest Ticket</h4>
+          <span className="price">₹{cheapestPrice}</span>
+
+          <p className="save">💰 Save ₹{savings}</p>
+        </div>
+
+        <button className="compare-btn">
+          Compare Prices →
+        </button>
+      </div>
     </div>
   );
 }

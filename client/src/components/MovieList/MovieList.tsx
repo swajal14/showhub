@@ -1,6 +1,7 @@
 import "./MovieList.css";
 import MovieCard from "../MovieCard/MovieCard";
 
+
 interface Movie {
   id: number;
   title: string;
@@ -22,7 +23,10 @@ function MovieList({ movies }: MovieListProps) {
         movies.map((movie) => (
           <MovieCard
             key={movie.id}
-            movie={movie}
+            title={movie.title}
+            poster={movie.poster_path}
+            rating={movie.vote_average}
+            releaseDate={movie.release_date}
           />
         ))
       ) : (

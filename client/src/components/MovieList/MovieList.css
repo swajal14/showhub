@@ -3,13 +3,13 @@
 }
 
 .movie-list h2 {
-  margin-bottom: 20px;
+  color: white;
+  margin-bottom: 30px;
 }
 
-.movie-card {
-  background: white;
-  padding: 15px;
-  margin-bottom: 10px;
-  border-radius: 8px;
-  border: 1px solid #ddd;
+.movie-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
 }

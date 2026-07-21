@@ -8,13 +8,24 @@ interface HeroProps {
 function Hero({ onSearch }: HeroProps) {
   return (
     <section className="hero">
-      <h1>Compare. Save. Watch.</h1>
+      <div className="hero-content">
+        <p className="hero-tag">🎬 Welcome to ShowHub</p>
 
-      <p>
-        Find and compare movie ticket prices across multiple booking platforms.
-      </p>
+        <h1>
+          Find the <span>Best Movie Ticket Prices</span>
+        </h1>
 
-      <SearchBar onSearch={onSearch} />
+        <p className="hero-description">
+          Compare ticket prices across multiple booking platforms and
+          choose the best deal before you book.
+        </p>
+
+        <SearchBar onSearch={onSearch} />
+
+        <p className="hero-trending">
+          🔥 Trending: Superman • F1 • Jurassic World • Fantastic Four
+        </p>
+      </div>
     </section>
   );
 }
