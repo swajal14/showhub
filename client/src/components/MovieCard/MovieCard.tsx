@@ -1,6 +1,8 @@
 import "./MovieCard.css";
+import { useNavigate } from "react-router-dom";
 
 interface MovieCardProps {
+  id: number;
   title: string;
   poster: string;
   rating: number;
@@ -8,11 +10,14 @@ interface MovieCardProps {
 }
 
 function MovieCard({
+  id,
   title,
   poster,
   rating,
   releaseDate,
 }: MovieCardProps) {
+  const navigate = useNavigate();
+
   // Dummy prices (we'll replace these with real data later)
   const cheapestPrice = 220;
   const originalPrice = 300;
@@ -31,12 +36,16 @@ function MovieCard({
 
         <div className="price-box">
           <h4>🔥 Cheapest Ticket</h4>
+
           <span className="price">₹{cheapestPrice}</span>
 
           <p className="save">💰 Save ₹{savings}</p>
         </div>
 
-        <button className="compare-btn">
+        <button
+          className="compare-btn"
+          onClick={() => navigate(`/movie/${id}`)}
+        >
           Compare Prices →
         </button>
       </div>

@@ -1,38 +1,13 @@
-import { useEffect, useState } from "react";
-import Navbar from "./components/Navbar/Navbar";
-import Hero from "./components/Hero/Hero";
-import MovieList from "./components/MovieList/MovieList";
-import { getPopularMovies, searchMovies } from "./services/tmdb";
+import { Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import MovieDetails from "./pages/MovieDetails";
 
 function App() {
-  const [movies, setMovies] = useState([]);
-
-  const handleSearch = async (query: string) => {
-    if (query.trim() === "") {
-      const data = await getPopularMovies();
-      setMovies(data);
-      return;
-    }
-
-    const data = await searchMovies(query);
-    setMovies(data);
-  };
-
-  useEffect(() => {
-    async function fetchMovies() {
-      const data = await getPopularMovies();
-      setMovies(data);
-    }
-
-    fetchMovies();
-  }, []);
-
   return (
-    <>
-      <Navbar />
-      <Hero onSearch={handleSearch} />
-      <MovieList movies={movies} />
-    </>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/movie/:id" element={<MovieDetails />} />
+    </Routes>
   );
 }
 
